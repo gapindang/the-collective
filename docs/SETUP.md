@@ -40,9 +40,13 @@ With that sample-mode production server running, a second terminal can run `npm.
 
 Never prefix the service-role key with `NEXT_PUBLIC_` or commit `.env.local`. Normal project/profile operations use the signed-in member's token and RLS. The service key is used only for GoTrue invitations and the restricted view-counter RPC. Without it, other team functionality still works; invitations report a setup error and view counting is disabled.
 
+After filling the environment values, run `npm.cmd run setup:check`. This read-only check reports missing configuration, checks the Auth and database endpoints, verifies the initial settings record, and checks whether public signup is disabled. It never prints API keys. It complements the live login, upload, and publishing tests.
+
 ### Email templates
 
-Configure both templates in Supabase Auth → Email Templates. These links exchange a one-time token on the server and then open the password form.
+The application supports Supabase's built-in invitation and recovery templates without a custom SMTP provider. Invite/recovery token fragments landing on the homepage are routed to `/reset-password`, where they are removed from the address bar and exchanged for HTTP-only cookies. Recovery requests explicitly use `/reset-password` as their redirect URL. Supabase's default email delivery still has recipient/rate restrictions.
+
+If you configure custom SMTP and your project allows editing templates, you can alternatively configure the following server-side token-hash links in Supabase Auth → Email Templates. These links exchange a one-time token on the server and then open the password form.
 
 Invitation:
 
@@ -88,7 +92,7 @@ Replacing a cover or canceling an unsaved submission can leave unreferenced obje
 ## Deploy to Vercel
 
 1. Push the source to your own Git repository and import it in Vercel as a **Next.js** project. Set Node.js to 22.x (or a compatible newer version).
-2. Keep install/build defaults (`npm install`, `npm run build`). The lockfile includes Windows, macOS, and Linux native optional dependencies. Use `npm ci` for a clean, reproducible install.
+2. The included `vercel.json` selects Next.js and runs `npm ci` followed by `npm run build`. The lockfile includes Windows, macOS, and Linux native optional dependencies.
 3. Set all environment values above in Vercel. Use your final HTTPS origin for `NEXT_PUBLIC_SITE_URL` and set demo mode to `false`. Variables prefixed with `NEXT_PUBLIC_` require a rebuild when changed.
 4. Set Supabase's Site URL, redirect allowlist, and email templates to the production origin before sending invitations. Test in a separate browser session.
 5. Verify login, session refresh, invitations, password recovery, draft privacy, upload signing, project publishing, cross-browser persistence, administrator actions, and the production hostname.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar, Footer } from "@/components/navigation";
 import { ToastProvider } from "@/components/interactions";
+import { AuthReturnRedirect } from "@/components/auth-return";
 import { settings } from "@/lib/data";
 import { currentMember } from "@/lib/auth";
 import { brand, demoMode, siteUrl } from "@/lib/brand";
@@ -12,4 +13,4 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 export default async function RootLayout({ children }: {
     children: React.ReactNode;
-}) { const [site, member] = await Promise.all([settings(), currentMember()]); return <html lang="en"><body id="top"><ToastProvider><a href="#main" className="skip-link">Skip to content</a>{demoMode && <div className="demo-banner">SAMPLE EDITION <span>Illustrative projects & people. Connect Supabase to make it yours.</span></div>}<Navbar name={site.site_name} logo={site.logo_url} member={!!member}/><main id="main">{children}</main><Footer name={site.site_name} email={site.contact_email} socials={site.social_links}/></ToastProvider></body></html>; }
+}) { const [site, member] = await Promise.all([settings(), currentMember()]); return <html lang="en"><body id="top"><ToastProvider><AuthReturnRedirect/><a href="#main" className="skip-link">Skip to content</a>{demoMode && <div className="demo-banner">SAMPLE EDITION <span>Illustrative projects & people. Connect Supabase to make it yours.</span></div>}<Navbar name={site.site_name} logo={site.logo_url} member={!!member}/><main id="main">{children}</main><Footer name={site.site_name} email={site.contact_email} socials={site.social_links}/></ToastProvider></body></html>; }

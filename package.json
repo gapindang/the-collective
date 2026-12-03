@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:smoke": "node scripts/smoke.mjs",
+    "setup:check": "node scripts/check-setup.mjs",
     "check": "npm run lint && npm run typecheck && npm test"
   },
   "engines": { "node": ">=22.18.0" },

@@ -3,7 +3,12 @@ import { ZodError } from "zod";
 import { AppError } from "./supabase";
 export function checkOrigin(request: Request) {
     const origin = request.headers.get("origin");
-    if (!origin || origin !== new URL(request.url).origin)
+    const url = new URL(request.url);
+    // Next.js can use an internal hostname in request.url. The browser's Host
+    // and the proxy-provided scheme retain the public request origin.
+    const host = request.headers.get("host") || url.host;
+    const protocol = request.headers.get("x-forwarded-proto")?.split(",")[0].trim() || url.protocol.slice(0, -1);
+    if (!origin || !["http", "https"].includes(protocol) || origin !== `${protocol}://${host}`)
         throw new AppError("Request origin not allowed.", 403);
 }
 export async function jsonBody(request: Request, max = 50000) {

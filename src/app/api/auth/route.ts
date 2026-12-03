@@ -24,7 +24,7 @@ export async function POST(request: Request) {
         }
         if (action === "forgot") {
             const email = z.email().parse(body.email);
-            await backend(`/auth/v1/recover?redirect_to=${encodeURIComponent(`${siteUrl}/auth/confirm?next=/reset-password`)}`, { method: "POST", body: JSON.stringify({ email }) });
+            await backend(`/auth/v1/recover?redirect_to=${encodeURIComponent(`${siteUrl}/reset-password`)}`, { method: "POST", body: JSON.stringify({ email }) });
             return NextResponse.json({ ok: true });
         }
         if (action === "recover") {
